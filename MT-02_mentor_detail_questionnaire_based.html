@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MT-02 Mentor Detail Wireframe</title>
+  <style>
+    :root {
+      --ink: #171719;
+      --muted: #70737c;
+      --subtle: #f5f6f8;
+      --line: #e5e7eb;
+      --navy: #111c3a;
+      --blue: #3f6ff3;
+      --white: #fff;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Pretendard, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: #eeeeef;
+    }
+
+    .page {
+      width: 1600px;
+      min-height: 5200px;
+      margin: 40px auto;
+      background: var(--white);
+      position: relative;
+    }
+
+    .gnb {
+      height: 106px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 256px;
+    }
+
+    .logo {
+      width: 104px;
+      line-height: 0.9;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .nav {
+      display: flex;
+      gap: 50px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .cta {
+      border: 0;
+      background: #000;
+      color: #fff;
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .content {
+      width: 1088px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      height: 430px;
+      border-radius: 20px;
+      padding: 34px 36px;
+      color: #fff;
+      background:
+        linear-gradient(180deg, rgba(17, 28, 58, 0.18), rgba(17, 28, 58, 0.96)),
+        linear-gradient(135deg, #dfe4ec, #8792a7);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "대표 이미지";
+      position: absolute;
+      inset: 80px 36px auto auto;
+      width: 360px;
+      height: 220px;
+      border: 1px dashed rgba(255,255,255,0.55);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.78);
+      font-weight: 700;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+      max-width: 650px;
+    }
+
+    .badge {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.18);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .field-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 10px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 46px;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+    }
+
+    .hero .meta {
+      font-size: 18px;
+      color: rgba(255,255,255,0.84);
+      margin-bottom: 34px;
+    }
+
+    .quote {
+      width: 760px;
+      font-size: 22px;
+      line-height: 1.55;
+      font-weight: 700;
+    }
+
+    .section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .section-title .dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--subtle);
+      border-radius: var(--radius);
+      padding: 26px;
+      min-height: 160px;
+    }
+
+    .card p,
+    .copy {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.75;
+      color: #33363d;
+    }
+
+    .small-copy {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.65;
+      margin: 8px 0 0;
+    }
+
+    .image-placeholder {
+      min-height: 260px;
+      border-radius: var(--radius);
+      background:
+        linear-gradient(135deg, transparent 49.6%, rgba(0,0,0,0.14) 50%, transparent 50.4%),
+        #edf0f4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #9aa0aa;
+      font-weight: 800;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 18px;
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .timeline-index {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #e5e8ee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .answer-block {
+      border-radius: 16px;
+      padding: 22px 24px;
+      background: #f7f8fa;
+    }
+
+    .answer-block strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .sns-card {
+      min-height: 180px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #d7dce5, #6e7687);
+      color: #fff;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      text-decoration: none;
+      font-weight: 800;
+    }
+
+    .bottom-action {
+      padding: 64px 0 84px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .bottom-action button {
+      width: 376px;
+      height: 56px;
+      border: 0;
+      border-radius: 12px;
+      background: #000;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .chatbot {
+      position: absolute;
+      right: 52px;
+      bottom: 56px;
+      width: 98px;
+      height: 98px;
+      border-radius: 50%;
+      background: #d9d9d9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="gnb">
+      <div class="logo">MEET<br />YOUR<br />BEAUTY<br />MENTORING</div>
+      <nav class="nav">
+        <span>HOME</span>
+        <span>MENTO</span>
+        <span>MY ROAD</span>
+        <span>ABOUT</span>
+      </nav>
+      <button class="cta">체험하기 →</button>
+    </header>
+
+    <div class="content">
+      <section class="hero">
+        <div class="badge-row">
+          <span class="badge">참여 방식</span>
+          <span class="badge">지금까지 걸어온 진로의 형태</span>
+          <span class="badge">성장 지역</span>
+        </div>
+        <div class="field-label">성함을 입력해주세요:)</div>
+        <h1>강영수</h1>
+        <div class="meta">소속 및 직급를 알려주세요. · 직무 및 역할을 알려주세요.</div>
+        <div class="field-label">멘토님을 기다리고 있을 아이들에게 한 마디 해주세요!</div>
+        <div class="quote">“좋아하는 마음을 따라가다 보면, 어느 순간 그 마음이 나만의 일이 되어 있을 거예요.”</div>
+      </section>
+
+      <section class="section">
+        <div class="section-title"><span class="dot">1</span><h2>내가 성장한 지역은 어디인가요?</h2></div>
+        <div class="grid-2">
+          <div class="card">
+            <p>고등학교까지 제주도에서 자랐고, 대학 이후 서울에서 다양한 사람들과 일하며 시야를 넓혔습니다.</p>
+          </div>
+          <div class="image-placeholder">성장 지역 또는 활동 배경 이미지</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title"><span class="dot">2</span><h2>어릴 때의 꿈, 그리고 지금의 꿈</h2></div>
+        <div class="grid-2">
+          <div class="answer-block">
+            <strong>어릴 때의 꿈</strong>
+            <p class="copy">선생님처럼 누군가에게 도움이 되는 사람이 되고 싶었습니다.</p>
+          </div>
+          <div class="answer-block">
+            <strong>지금의 꿈</strong>
+            <p class="copy">지역과 환경을 연결하는 프로젝트를 통해 더 많은 사람이 지속가능한 삶을 경험하게 하는 것입니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title"><span class="dot">3</span><h2>멘토는 중학교 시절 어떤 진로를 가려고 했나요??</h2></div>
+        <p class="copy">중학교 때는 뚜렷한 직업보다 자연과 환경을 지키는 일에 관심이 많았습니다. 무엇을 해야 할지 몰라 여러 활동을 경험했고, 그 과정에서 지금의 방향을 조금씩 찾았습니다.</p>
+      </section>
+
+      <section class="section">
+        <div class="section-title"><span class="dot">4</span><h2>지금 하시는 일</h2></div>
+        <div class="grid-2">
+          <div>
+            <p class="copy">지역 농장에서 청년들에게 농업의 매력을 알리고, 개발도상국 농업인들이 더 잘 살아갈 수 있도록 돕는 프로젝트를 운영합니다.</p>
+            <p class="small-copy">이 답변은 멘토가 입력한 내용을 그대로 노출합니다.</p>
+          </div>
+          <div class="image-placeholder">멘토님의 업무 및 작업공간의 모습을 담은 사진을 보여주세요</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title"><span class="dot">5</span><h2>지금까지 걸어온 진로의 형태</h2></div>
+        <div class="badge-row">
+          <span class="badge" style="background:#eef2ff;color:#263b79;">대학교</span>
+          <span class="badge" style="background:#eef2ff;color:#263b79;">취업</span>
+          <span class="badge" style="background:#eef2ff;color:#263b79;">창업</span>
+          <span class="badge" style="background:#eef2ff;color:#263b79;">기타</span>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title"><span class="dot">6</span><h2>지금 이 자리까지 오기까지의 커리어 경로</h2></div>
+        <div class="timeline">
+          <div class="timeline-row">
+            <div class="timeline-index">01</div>
+            <div class="answer-block"><strong>관심의 시작</strong><p class="copy">환경 분야 대학원을 꿈꾸며 해외에서 다양한 삶의 방식을 경험했습니다.</p></div>
+          </div>
+          <div class="timeline-row">
+            <div class="timeline-index">02</div>
+            <div class="answer-block"><strong>현장 경험</strong><p class="copy">농업 현장에서 직접 배우며 지역과 자연을 연결하는 일을 시작했습니다.</p></div>
+          </div>
+          <div class="timeline-row">
+            <div class="timeline-index">03</div>
+            <div class="answer-block"><strong>현재</strong><p class="copy">사회적협동조합을 운영하며 청년과 농업, 지역의 가능성을 연결하고 있습니다.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title"><span class="dot">7</span><h2>나의 하루 일과</h2></div>
+        <div class="grid-3">
+          <div class="card"><div class="field-label">오전에 이루어지는 일들</div><p>농장 상태를 확인하고 작물의 변화를 살핍니다.</p></div>
+          <div class="card"><div class="field-label">오후에 이루어지는 일들</div><p>청년들과 교육 프로그램을 진행하고 프로젝트 회의를 합니다.</p></div>
+          <div class="card"><div class="field-label">그 외 소개해주고 싶은 일들</div><p>지역 사람들과 만나 다음 활동을 기획합니다.</p></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title"><span class="dot">8</span><h2>멘토님이 일하시면서 만든 결과물 사진이 있다면 보여주세요!</h2></div>
+        <div class="grid-2">
+          <div class="image-placeholder">결과물 사진 1</div>
+          <div class="image-placeholder">결과물 사진 2</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title"><span class="dot">9</span><h2>멘토님의 직무에 대해 배우거나 알 수 있는 곳이 있을까요?</h2></div>
+        <p class="copy">관련 도서, 영상, 전공, 자격증, 학습 기관, 외부 링크를 이 영역에 정리합니다.</p>
+      </section>
+
+      <section class="section">
+        <div class="section-title"><span class="dot">10</span><h2>학생들이 나에게 배울 수 있는 점은 무엇일까요?</h2></div>
+        <p class="copy">완벽한 계획이 없어도 좋아하는 것을 따라가며 나만의 일을 만들어가는 방법을 배울 수 있습니다.</p>
+      </section>
+
+      <section class="section">
+        <div class="section-title"><span class="dot">11</span><h2>멘토님의 활동 정보를 볼 수 있는 곳이 있나요?</h2></div>
+        <div class="grid-2">
+          <a class="sns-card" href="#">멘토님의 활동 정보를 볼 수 있는 곳이 있나요?</a>
+          <a class="sns-card" href="#">멘토님의 하루를 엿볼 수 있는 콘텐츠가 있나요?</a>
+        </div>
+        <div class="grid-2" style="margin-top:18px;">
+          <a class="sns-card" href="#">SNS</a>
+          <a class="sns-card" href="#">웹사이트 / 인터뷰 / 영상</a>
+        </div>
+      </section>
+
+      <div class="bottom-action">
+        <button>목록으로 돌아가기</button>
+      </div>
+    </div>
+
+    <div class="chatbot">MYB 튜터</div>
+  </main>
+</body>
+</html>
